@@ -25,7 +25,7 @@ Effective: November 29, 2026 · <a href="privacy-ko.html">한국어</a> · <a hr
 <strong>At a glance</strong><br>
 · RecallLog has no server run by the developer and no sign-up or login.<br>
 · Your photos and videos and the records the app creates (addresses, collections, analysis results, etc.) are stored <strong>only on your phone</strong>. The developer cannot receive or see them.<br>
-· Only to look up addresses and weather, <strong>approximate coordinates</strong> (and dates) are sent to the services below. <strong>Addresses for photos taken in Japan are looked up on your phone and not sent.</strong> Photo files and information that identifies you are never sent.
+· Only to look up addresses and weather, <strong>the coordinates where photos were taken</strong> (and dates) are sent to the services below. <strong>Addresses for photos taken in Japan are looked up on your phone and not sent.</strong> RecallLog never attaches photo files or information that identifies you to these coordinates.
 </div>
 
 <h2>1. Information the app handles and why</h2>
@@ -33,7 +33,7 @@ Effective: November 29, 2026 · <a href="privacy-ko.html">한국어</a> · <a hr
 <tr><th>Information</th><th>Purpose</th><th>Stored</th></tr>
 <tr><td>List of photos and videos on your phone and file details (date taken, location (GPS), folder name, file name, camera model)</td><td>Organizing and showing them by place and date</td><td>App storage on your phone</td></tr>
 <tr><td>Photo analysis results (labels such as food or documents, number of faces)</td><td>Food, people and document filters; automatic face covering</td><td>App storage on your phone (who a face belongs to and face features are not stored)</td></tr>
-<tr><td>Current location</td><td>"Near me" photo search and "My location" on the map — once, only when you tap the button</td><td>Not stored (shown on screen only)</td></tr>
+<tr><td>Current location (obtained through your phone's location services)</td><td>"Near me" photo search and "My location" on the map — once, only when you tap the button</td><td>Not stored (shown on screen only)</td></tr>
 <tr><td>Addresses looked up from coordinates, weather records</td><td>Kept so the same place and day aren't looked up again</td><td>App storage on your phone</td></tr>
 <tr><td>Collections, labels and folder records you create; send records (when and to which app)</td><td>Organizing photos, showing what was sent</td><td>App storage on your phone</td></tr>
 </table>
@@ -42,23 +42,26 @@ Effective: November 29, 2026 · <a href="privacy-ko.html">한국어</a> · <a hr
 <h2>2. Information sent outside the phone</h2>
 <table>
 <tr><th>Recipient</th><th>What is sent</th><th>Purpose</th></tr>
-<tr><td>Google (Android Geocoder)</td><td>Representative coordinates of where photos were taken (about 100 m cells). <strong>Not sent for photos taken in Japan</strong> — those are looked up on your phone with Japanese address data included in the app (MLIT National Land Numerical Information and location reference data)</td><td>Converting coordinates to addresses</td></tr>
+<tr><td>Google (Android Geocoder)</td><td>Coordinates of where photos were taken — for each cell of about 100 m, one average of the photos in that cell (if the cell has only one photo, that photo's coordinates). <strong>Not sent for photos taken in Japan</strong> — those are looked up on your phone with Japanese address data included in the app (MLIT National Land Numerical Information and location reference data)</td><td>Converting coordinates to addresses</td></tr>
 <tr><td>NASA Langley Research Center POWER Project</td><td>Coordinates rounded to about 10 km, dates</td><td>Showing the weather on the day a photo was taken</td></tr>
 <tr><td>Google (Google Maps SDK)</td><td>Information needed to display the map (area shown, device information, etc.)</td><td>Showing the Map tab</td></tr>
 <tr><td>Google (ML Kit in Google Play services)</td><td>No photos are sent. Google may collect usage statistics and diagnostics to improve the service</td><td>On-device photo analysis (model download)</td></tr>
 </table>
 <p>Information received by Google is governed by the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.
-It is not sent together with information that identifies you (name, account, contact details, device identifiers, etc.), and the developer does not receive it.</p>
+RecallLog does not attach information that identifies you (name, account, contact details, device identifiers, etc.) to the information above, and the developer does not receive it.
+However, Google features (Geocoder, Maps SDK, ML Kit) and your phone's location services run through Google Play services, so Google may process device information along with it under its own policy.</p>
 <p>RecallLog currently includes no advertising or analytics tools. If that changes, this policy will be updated first.</p>
 
 <h2>3. Sharing you do yourself</h2>
 <p>When you send photos to another app (messengers, social media, etc.), the photos that reach that app are governed by that app's privacy policy.
 By default, RecallLog sends <strong>copies with the photo's location (GPS) removed</strong>. If you turn this off, the original location is included.</p>
+<p>Files the app creates on your phone may contain location information. Edited copies keep the original photo's date taken and location (so they appear next to the original in date and place lists), and copies made to folders keep the original location unless you choose "Remove location from copies".
+If you share these files in another way than RecallLog's "Send" (for example from a gallery app), the location may be shared with them.</p>
 
 <h2>4. Permissions</h2>
 <table>
 <tr><th>Permission</th><th>Use</th><th>Required</th></tr>
-<tr><td>Read photos and videos</td><td>Reading and organizing your photos and videos</td><td>Required</td></tr>
+<tr><td>Read photos and videos (storage read on Android 12 and below)</td><td>Reading and organizing your photos and videos. On Android 14 and above, if you choose "Allow limited access", only the photos you selected are read and organized</td><td>Required</td></tr>
 <tr><td>Read photo locations (ACCESS_MEDIA_LOCATION)</td><td>Reading the location recorded in photos</td><td>Required (sorting by place doesn't work without it)</td></tr>
 <tr><td>Location (approximate / precise)</td><td>"Near me" and "My location" on the map — asked only the first time, only while using the app</td><td>Optional</td></tr>
 <tr><td>Internet</td><td>Address and weather lookups, maps</td><td>Required</td></tr>
@@ -87,7 +90,7 @@ Email: <a href="mailto:kikuko98@gmail.com">kikuko98@gmail.com</a></p>
 
 <h2>10. Changes</h2>
 <p>If this policy changes, the changes and the effective date will be posted on this page.</p>
-<p class="meta">Created November 29, 2026</p>
+<p class="meta">Created November 29, 2026 · Updated November 30, 2026: explained the coordinates sent for address lookup, information Google may process, location in files the app creates, and permissions</p>
 
 </body>
 </html>
